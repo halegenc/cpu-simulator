@@ -1,0 +1,13 @@
+LOAD $1 6          // Çarpılacak sayı (6)
+LOAD $2 4          // Çarpan sayı / sayaç (4)
+LOAD $3 0          // Sonuç (başlangıçta 0)
+LOAD $4 1          // Azaltma sabiti (1)
+
+DONGU
+JMPIF $2 BITIS     // Sayaç ($2) 0 olduysa BITIS etiketine zıpla
+ADD $3 $3 $1       // Sonuca çarpılacak sayıyı ekle ($3 = $3 + $1)
+SUB $2 $2 $4       // Sayacı 1 azalt ($2 = $2 - 1)
+JMPIF $0 DONGU     // $0 başlangıçta hep 0 olduğu için koşulsuz DONGU'ye zıpla
+
+BITIS
+PRINT $3           // Sonucu ekrana yazdır (24)

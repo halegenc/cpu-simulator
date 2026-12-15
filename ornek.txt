@@ -1,0 +1,9 @@
+LOAD $1 4 // tam sayı 4 değerini register 1'e yazdır
+LOAD $2 5 // tam sayı 5 değerini register 2'ye yazdır
+ADD $3 $1 $2 // 4 ve 5'i toplayıp register 3'e yazdır
+LOAD $4 9 // tam sayı 9 değerini register 4'e yazdır
+XOR $5 $4 $3 // 9 xor 9 iki değer de aynı olduğu için sonuç 0
+JMPIF $5 CEVAPDOKUZ // register 5 içindeki değer eğer 0 ise CEVAPDOKUZ yazan satıra zıpla
+PRINT "cevap 9 deil"
+CEVAPDOKUZ
+PRINT "cevap 9 cikti"

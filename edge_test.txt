@@ -1,0 +1,23 @@
+// Dosya basi yorumu ve bos satirlar
+
+
+      LOAD    $1    10    // Satir ici fazla bosluklar ve yorum
+   
+   STORE   $1   [25]   // Bellege yazma testi
+   LOAD    $2   [25]   // Bellekten okuma (LOADM yerine LOAD [25] destegi)
+   
+   // 0 ile carpma testi:
+   LOAD    $3   0
+   LOAD    $4   5
+   
+   DONGU_TEST
+   JMPIF   $3   SONUC
+   ADD     $4   $4   $1
+   SUB     $3   $3   1
+   JMPIF   $0   DONGU_TEST
+
+   SONUC   
+   PRINT   "Bellekten okunan deger:"
+   PRINT   $2
+   PRINT   "0 ile carpma testi (5 kalmali):"
+   PRINT   $4

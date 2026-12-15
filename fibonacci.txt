@@ -1,0 +1,18 @@
+LOAD $1 0          // İlk Fibonacci sayısı (0)
+LOAD $2 1          // İkinci Fibonacci sayısı (1)
+LOAD $4 55         // Üst sınır (55'e ulaşınca döngü duracak)
+
+DONGU
+SUB $5 $4 $1       // Sınır ($4) - Mevcut Sayı ($1) farkını $5'e yaz
+JMPIF $5 BITIS     // Fark 0 ise (yani sayı 55 olduysa) BITIS'e zıpla
+
+PRINT $1           // Mevcut Fibonacci sayısını ekrana yazdır
+
+ADD $3 $1 $2       // Geçici toplam: $3 = $1 + $2
+LOAD $1 $2         // Değişkenleri kaydır: $1 = $2
+LOAD $2 $3         // Değişkenleri kaydır: $2 = $3
+
+JMPIF $0 DONGU     // $0 her zaman 0 olduğu için koşulsuz DONGU'ye dön
+
+BITIS
+PRINT "Fibonacci serisi tamamlandi!"

@@ -1,0 +1,13 @@
+LOAD $1 3          // Sayaç başlangıç değeri: 3
+LOAD $2 1          // Her adımda çıkarılacak değer: 1
+DONGU
+PRINT $1           // Ekrana sayacı bas (3, 2, 1)
+STORE $1 [10]      // Son değeri RAM'in 10. adresine yedekle
+SUB $1 $1 $2       // Sayacı 1 azalt
+JMPIF $1 BITIS     // Sayaç 0 olduysa BITIS etiketine zıpla
+LOAD $3 0          // Koşulsuz zıplama için $3'ü 0 yap
+JMPIF $3 DONGU     // DONGU etiketine geri zıpla
+BITIS
+LOAD $4 [10]       // RAM'in 10. adresindeki yedek değeri $4'e çek
+PRINT "Bitti! Bellekteki son deger:"
+PRINT $4
